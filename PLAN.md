@@ -306,6 +306,12 @@ go build -o codemagic-mcp.exe .
 **Manual end-to-end (Phase 6):** drive the tools from Claude Code against the real Codemagic
 account and confirm an iOS build can be triggered, polled, and diagnosed end to end.
 
+## Released
+
+- **v1.0.0** — 2026-07-26. Public GitHub: https://github.com/lexandro/codemagic-mcp
+  Binaries for linux/darwin/windows on amd64 and arm64, with SHA-256 checksums.
+  GitLab () stays the development remote; GitHub () is the public mirror.
+
 ## Out of scope
 
 No raw API passthrough tool. No caching or persistence of tokens, logs, or artifacts. No
