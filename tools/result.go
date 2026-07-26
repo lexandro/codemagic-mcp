@@ -25,6 +25,9 @@ type Options struct {
 // RegisterAll installs every tool on the server.
 func RegisterAll(mcpServer *mcp.Server, options Options) {
 	registerStatus(mcpServer, options)
+	registerApps(mcpServer, options)
+	registerBuilds(mcpServer, options)
+	registerArtifacts(mcpServer, options)
 }
 
 // textResult wraps plain text as a successful tool result.
@@ -61,4 +64,8 @@ func invalidInput(summary, action string) *mcp.CallToolResult {
 		Action:  action,
 		Details: "the request was rejected locally and never reached Codemagic",
 	})
+}
+
+func invalidVerbosity() *mcp.CallToolResult {
+	return invalidInput(`verbosity must be "summary" or "detail"`, `Omit verbosity for the compact default, or pass "detail"`)
 }

@@ -238,19 +238,3 @@ func Test_IsSensitiveKey(t *testing.T) {
 		}
 	}
 }
-
-func Test_StripURLQuery(t *testing.T) {
-	tests := []struct {
-		input string
-		want  string
-	}{
-		{"https://example.com/a.ipa?sig=xyz", "https://example.com/a.ipa"},
-		{"https://example.com/a.ipa", "https://example.com/a.ipa"},
-		{"", ""},
-	}
-	for _, test := range tests {
-		if got := StripURLQuery(test.input); got != test.want {
-			t.Errorf("StripURLQuery(%q) = %q, want %q", test.input, got, test.want)
-		}
-	}
-}

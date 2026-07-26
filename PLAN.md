@@ -202,14 +202,14 @@ The riskiest part first: if redaction or the host allowlist is wrong, nothing el
 
 ### Phase 2 — Read-only app & build tools
 
-- [ ] 2.1 `codemagic/apps.go` — v3 `user/apps` (+`name` filter), v3 `apps/:id/variable-groups`, v1 `apps/:id`
-- [ ] 2.2 `codemagic/builds.go` — v3 `builds/:id` + `builds/:id/actions`, v1 `GET /builds`
-- [ ] 2.3 `tools/format.go` — kv-line writer that skips empty values, size/duration/timestamp formatters
-- [ ] 2.4 `tools/apps.go` — `list_apps` (id, name, repository), `get_app` (workflow id+name, branches, **variable group names only**)
-- [ ] 2.5 `tools/builds.go` — `list_builds` (filters: appId, workflowId, branch, status; v1 server-side where supported, client-side otherwise, `truncated` marker), `get_build` (**target: under 200 tokens in `summary`** — status, current/failed step, times, duration, commit sha + subject)
-- [ ] 2.6 `tools/artifacts.go` — `list_artifacts` from the v3 build response: name, size, type, **URL with query string stripped**; never fetches artifact content
-- [ ] 2.7 Tests: `httptest` fake Codemagic for each tool, table-driven shaping tests, `limit`/`truncated`, `verbosity`, empty-value omission
-- [ ] 2.8 **Gate:** review, simplify, vet, test, commit, push
+- [x] 2.1 `codemagic/apps.go` — v3 `user/apps` (+`name` filter), v3 `apps/:id/variable-groups`, v1 `apps/:id`
+- [x] 2.2 `codemagic/builds.go` — v3 `builds/:id` + `builds/:id/actions`, v1 `GET /builds`
+- [x] 2.3 `tools/format.go` — kv-line writer that skips empty values, size/duration/timestamp formatters
+- [x] 2.4 `tools/apps.go` — `list_apps` (id, name, repository), `get_app` (workflow id+name, branches, **variable group names only**)
+- [x] 2.5 `tools/builds.go` — `list_builds` (filters: appId, workflowId, branch, status; v1 server-side where supported, client-side otherwise, `truncated` marker), `get_build` (**target: under 200 tokens in `summary`** — status, current/failed step, times, duration, commit sha + subject)
+- [x] 2.6 `tools/artifacts.go` — `list_artifacts` from the v3 build response: name, size, type, **URL with query string stripped**; never fetches artifact content
+- [x] 2.7 Tests: `httptest` fake Codemagic for each tool, table-driven shaping tests, `limit`/`truncated`, `verbosity`, empty-value omission
+- [x] 2.8 **Gate:** review, simplify, vet, test, commit, push
 
 ### Phase 3 — `get_build_log` (the hot path)
 

@@ -102,12 +102,3 @@ func redactSignedURLQueries(text string) string {
 		return base + "?" + markerURLQuery
 	})
 }
-
-// StripURLQuery removes the query string from a URL outright. Tools use this before returning
-// artifact download links, so the link is already clean when Apply sees it.
-func StripURLQuery(rawURL string) string {
-	if base, _, found := strings.Cut(rawURL, "?"); found {
-		return base
-	}
-	return rawURL
-}
