@@ -145,10 +145,14 @@ func Test_ParseProjectArgs(t *testing.T) {
 }
 
 func Test_DeriveServerName(t *testing.T) {
+	// Paths are built with filepath.Join so each case is native to the OS running the test.
+	// A hard-coded Windows path passes on Windows and fails everywhere else, because
+	// filepath.Base only treats a backslash as a separator on Windows.
 	tests := map[string]string{
-		"/usr/local/bin/codemagic-mcp": "codemagic",
-		`C:\tools\codemagic-mcp.exe`:   "codemagic",
-		"/usr/local/bin/rest-api-mcp":  "rest-api",
+		filepath.Join("usr", "local", "bin", "codemagic-mcp"):       "codemagic",
+		filepath.Join("tools", "codemagic-mcp.exe"):                 "codemagic",
+		filepath.Join("usr", "local", "bin", "rest-api-mcp"):        "rest-api",
+		filepath.Join("home", "user", "go", "bin", "codemagic-mcp"): "codemagic",
 	}
 	for input, want := range tests {
 		if got := DeriveServerName(input); got != want {
