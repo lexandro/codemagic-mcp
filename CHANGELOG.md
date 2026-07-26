@@ -39,6 +39,21 @@ privacy.
 - [`SECURITY.md`](SECURITY.md) with the threat model and an honest account of what redaction does
   not catch.
 
+### Validated against the live API
+
+Verified read-only against a real Codemagic account on 2026-07-26, which corrected three things
+no fixture had shown:
+
+- Artifact download URLs are pre-signed with the signature in the URL **path**, not the query
+  string. Stripping the query did nothing. `list_artifacts` no longer returns a URL at all, and
+  redaction gained a URL-safe base64 rule as a backstop.
+- Build logs arrive as **HTML** — coloured lines wrapped in `<span>` with the content
+  HTML-escaped. Markup is now stripped and entities decoded, which on a coloured line is roughly
+  half the bytes.
+- The 300 character line cap was truncating the very error it exists to surface. Lines matching
+  the failure heuristics now get 700 characters, because Apple's validation errors put the fix at
+  the end of a long sentence.
+
 ### Notes
 
 - Codemagic runs two APIs on two hosts and this server needs both: only the legacy API on

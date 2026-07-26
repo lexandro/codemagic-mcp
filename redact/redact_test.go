@@ -238,3 +238,29 @@ func Test_IsSensitiveKey(t *testing.T) {
 		}
 	}
 }
+
+// Test_Apply_RedactsURLSafeBase64Blob covers a shape a live Codemagic build revealed: the
+// artifact download URL is pre-signed with the signature in the URL *path*, using the URL-safe
+// base64 alphabet. There is no query string to strip, and the standard-alphabet rule missed it.
+func Test_Apply_RedactsURLSafeBase64Blob(t *testing.T) {
+	signedPath := "eJwVwVG3QjAAAOD_" + strings.Repeat("aB3-dE_9", 20) + "Ekc38"
+	input := "https://api.codemagic.io//artifacts/." + signedPath
+
+	output := New(fixtureAPIToken).Apply(input)
+
+	if strings.Contains(output, signedPath) {
+		t.Errorf("a signed artifact path survived redaction:\n%s", output)
+	}
+	if !strings.Contains(output, "api.codemagic.io") {
+		t.Errorf("the host should survive so the agent can still tell what the link was:\n%s", output)
+	}
+}
+
+func Test_Apply_LeavesOrdinaryIdentifiersAlone(t *testing.T) {
+	// Build ids, commit hashes and workflow keys use the same alphabet but are nowhere near the
+	// 120 character threshold.
+	input := "build 6a660680499d208c116498b1 commit 169c68f workflow ios_testflight_upload"
+	if got := New(fixtureAPIToken).Apply(input); got != input {
+		t.Errorf("ordinary identifiers must pass through untouched:\n%s", got)
+	}
+}

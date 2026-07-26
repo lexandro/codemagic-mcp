@@ -9,8 +9,8 @@ import (
 
 func sampleArtifacts() []codemagic.Artifact {
 	return []codemagic.Artifact{
-		{Name: "Runner.ipa", SizeBytes: 45088768, Type: "ipa", URL: "https://api.codemagic.io/artifacts/x/Runner.ipa", VersionName: "1.4.2", VersionCode: "42"},
-		{Name: "Runner.app.dSYM.zip", SizeBytes: 12582912, Type: "dsym", URL: "https://api.codemagic.io/artifacts/x/dsym.zip"},
+		{Name: "Runner.ipa", SizeBytes: 45088768, Type: "ipa", VersionName: "1.4.2", VersionCode: "42"},
+		{Name: "Runner.app.dSYM.zip", SizeBytes: 12582912, Type: "dsym"},
 	}
 }
 

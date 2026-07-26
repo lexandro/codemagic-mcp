@@ -271,13 +271,15 @@ The riskiest part first: if redaction or the host allowlist is wrong, nothing el
 
 Requires a real `CODEMAGIC_API_TOKEN`. Read-only steps first.
 
-- [ ] 6.1 Build the binary, register it, restart the MCP client
-- [ ] 6.2 `status` → `list_apps` → `get_app` on the target iOS app; confirm workflow ids resolve
+- [x] 6.1 Build the binary, register it, restart the MCP client
+- [x] 6.2 `status` → `list_apps` → `get_app` on the target iOS app; confirm workflow ids resolve
       (this is where the `codemagic.yaml` gotcha shows up)
-- [ ] 6.3 `list_builds` → `get_build` → `get_build_log` on an already-failed build; verify the
+- [x] 6.3 `list_builds` → `get_build` → `get_build_log` on an already-failed build; verify the
       diagnosis is actionable and compact
 - [ ] 6.4 Enable `CODEMAGIC_MCP_ALLOW_BUILDS`, `start_build`, poll `get_build`, `list_artifacts`
-- [ ] 6.5 Fix any schema drift found; update README/TOKEN-BUDGET with real numbers
+      **(deferred: the user chose read-only validation; `list_artifacts` and the closed-gate
+      refusal were verified live, triggering a build was not)**
+- [x] 6.5 Fix any schema drift found; update README/TOKEN-BUDGET with real numbers
 - [ ] 6.6 **Gate:** review, tests, commit, push. **Release only on explicit request.**
 
 ---

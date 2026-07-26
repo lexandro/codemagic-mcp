@@ -19,7 +19,7 @@ type ListArtifactsInput struct {
 func registerArtifacts(mcpServer *mcp.Server, options Options) {
 	mcp.AddTool(mcpServer, &mcp.Tool{
 		Name:        "list_artifacts",
-		Description: "List what a build produced. One line per artifact: name, size, type, download URL. Artifact content is never fetched, and the signature is stripped from the URL.",
+		Description: "List what a build produced. One line per artifact: name, size, type. Artifact content is never fetched, and download URLs are not returned because Codemagic pre-signs them.",
 		Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true},
 	}, func(ctx context.Context, request *mcp.CallToolRequest, input ListArtifactsInput) (*mcp.CallToolResult, any, error) {
 		verbosity, ok := normalizeVerbosity(input.Verbosity)
@@ -47,7 +47,7 @@ func formatArtifacts(artifacts []codemagic.Artifact, limit int, verbosity string
 
 	var output outputLines
 	for _, artifact := range shown {
-		fields := []string{artifact.Name, formatBytes(artifact.SizeBytes), artifact.Type, artifact.URL}
+		fields := []string{artifact.Name, formatBytes(artifact.SizeBytes), artifact.Type}
 		if verbosity == verbosityDetail {
 			fields = append(fields, artifact.VersionName, artifact.VersionCode)
 		}

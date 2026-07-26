@@ -58,6 +58,7 @@ func (r *Redactor) Apply(text string) string {
 	text = jwtHeaderPattern.ReplaceAllString(text, markerJWT)
 	text = jwtGenericPattern.ReplaceAllString(text, markerJWT)
 	text = base64BlobPattern.ReplaceAllString(text, markerBase64)
+	text = base64URLBlobPattern.ReplaceAllString(text, markerBase64)
 	text = redactSensitiveValues(text)
 	text = urlCredentialsPattern.ReplaceAllString(text, "${1}"+markerURLCreds+"@")
 	text = redactSignedURLQueries(text)

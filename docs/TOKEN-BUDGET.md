@@ -27,20 +27,20 @@ contract rather than a snapshot.
 
 | Tool call | Bytes | ~Tokens | Ceiling | What it contains |
 |---|---:|---:|---:|---|
-| `status` | 148 | 37 | 120 | Health probe: token, both hosts, build gate |
+| `status` | 162 | 40 | 120 | Health probe: token, both hosts, build gate |
 | `list_apps` | 69 | 17 | 60 | One app; grows by ~25 tokens per additional app |
 | `get_app` | 221 | 55 | 120 | Workflows, branches, variable group names |
 | `list_builds` | 98 | 24 | 60 | One build; grows by ~30 tokens per additional build |
 | `get_build` (summary) | 209 | 52 | 100 | The polling call — kept deliberately tiny |
 | `get_build` (detail) | 459 | 114 | 220 | Adds config, commit author, and every step |
-| `list_artifacts` | 70 | 17 | 60 | One artifact; grows by ~20 tokens each |
+| `list_artifacts` | 21 | 5 | 60 | One artifact; grows by ~20 tokens each |
 | `get_build_log` (default) | 12,039 | 3,009 | 3,200 | Error lines plus the last 120 lines of the failed step |
 | `get_build_log` (`tailLines: 40`) | 2,912 | 728 | 900 | The cheap diagnosis — usually enough |
 | `get_build_log` (`grep`) | 396 | 99 | 400 | Only the matching lines |
 | `get_build_log` (`full: true`) | 63,492 | 15,873 | 16,500 | The whole step log, still capped at 64 KB |
 | Error result | 152 | 38 | 80 | The three-line `Error` / `Action` / `Details` format |
 
-Tool descriptions cost **~350 tokens** across all nine tools. That is a fixed tax on every
+Tool descriptions cost **~353 tokens** across all nine tools. That is a fixed tax on every
 request in a conversation that has this server loaded, which is why descriptions are one tight
 sentence plus the one caveat that matters.
 
@@ -70,8 +70,15 @@ That single line is usually the whole answer. The rest is context for when it is
 - **Lists default to 10 items** (hard maximum 100) and report clipping as `truncated: 10/42`.
   Truncation is never silent.
 - **`verbosity: "summary"` is the default** everywhere; `detail` is opt-in.
-- **Log lines are capped at 300 characters.** Xcode compiler invocations run several hundred
-  characters wide and their tails carry no diagnostic value.
+- **Log lines are capped at 300 characters** — 700 for a line that matched the failure
+  heuristics. Xcode compiler invocations run several hundred characters wide and their tails
+  carry nothing; Apple's validation errors put the fix at the end of a long sentence.
+- **Codemagic's HTML markup is stripped.** Real logs arrive wrapped in
+  `<span style="color:#268BD2">…</span>` with the content HTML-escaped. On a coloured line that
+  markup is roughly half the bytes.
+- **Artifact download URLs are not returned at all.** Codemagic pre-signs them with the signature
+  in the URL *path*, so there is nothing to strip — and the link would grant download access to
+  anyone who read the transcript. Dropping it also took `list_artifacts` from 17 tokens to 5.
 - **ANSI escapes, carriage-return progress bars, and repeated identical lines are collapsed**
   before anything is selected.
 - **Skipped regions are marked** (`… 505 lines omitted …`) so an agent can see a gap rather than

@@ -124,13 +124,13 @@ your token there.
 
 | Tool | Purpose | Typical cost |
 |---|---|---|
-| `status` | Token validity, reachability of both API hosts, whether builds are enabled | ~37 tokens |
+| `status` | Token validity, reachability of both API hosts, whether builds are enabled | ~40 tokens |
 | `list_apps` | Applications the token can see | ~17 tokens/app |
 | `get_app` | Workflows, branches, environment variable group **names** | ~55 tokens |
 | `list_builds` | Recent builds, filterable by app, workflow, branch, tag, status | ~24 tokens/build |
 | `get_build` | One build's status — the polling tool | ~52 tokens |
 | `get_build_log` | Diagnose a failure; error-focused by default, never the whole log | ~730–3,000 tokens |
-| `list_artifacts` | What a build produced. Content is never fetched | ~17 tokens/artifact |
+| `list_artifacts` | What a build produced. Content is never fetched, and signed download URLs are never returned | ~5 tokens/artifact |
 | `start_build` | Trigger a build. Requires `CODEMAGIC_MCP_ALLOW_BUILDS=true` | ~15 tokens |
 | `cancel_build` | Stop a build. Same gate | ~10 tokens |
 
@@ -171,7 +171,7 @@ failedStep: Build ipa
 commit: a1b2c3d fix: bump build number
 
 $ list_artifacts  buildId=6890abcdef1234567890abcd
-Runner.ipa  43MB  ipa  https://api.codemagic.io/artifacts/x/Runner.ipa
+Runner.ipa  43MB  ipa
 ```
 
 Fields with nothing to say produce no line at all. That omission is the single largest token
@@ -195,10 +195,13 @@ server never exits on a connection failure: once Codemagic recovers, the next ca
 
 Worth knowing before your first build:
 
-- **A `codemagic.yaml` app reports no workflows until a build has run.** Codemagic does not store
-  the yaml configuration, so `get_app` returns an empty workflow list and says so. For those apps
-  the `workflowId` you pass to `start_build` is the **workflow key from your `codemagic.yaml`**
-  (for example `ios-workflow`), not an id from the API. This is the most common first-run failure.
+- **A `codemagic.yaml` app reports the wrong workflows, or none at all.** Codemagic does not store
+  the yaml configuration, so `get_app` returns whatever workflow the web UI has — often a stale
+  "Default Workflow" that no build has ever used — or nothing. For those apps the `workflowId` you
+  pass to `start_build` is the **workflow key from your `codemagic.yaml`** (for example
+  `ios-workflow`), not an id from `get_app`. This is the most common first-run failure. The
+  reliable way to find the real key is `list_builds`, which shows the workflow each build actually
+  ran.
 - **Two APIs on two hosts.** Codemagic runs a legacy API on `api.codemagic.io` and a current one
   on `codemagic.io/api/v3`, and this server needs both — only v1 can read build logs or start a
   build, only v3 has typed build detail and variable groups. Egress is restricted to exactly those
@@ -208,6 +211,11 @@ Worth knowing before your first build:
   decoded defensively: a missing field becomes an omitted output line, never a crash.
 - **Codemagic returns 404 for things your token cannot see**, not 403. The server says "not found,
   or not accessible with this token" rather than guessing which it was.
+- **Artifact download URLs are pre-signed in the path**, not the query string, so there is nothing
+  to strip and the link works for anyone who has it. `list_artifacts` therefore returns names,
+  sizes and types but no URL. Download from the Codemagic UI.
+- **Build logs arrive as HTML.** Codemagic wraps coloured lines in `<span>` elements and escapes
+  the content. The markup is stripped and the entities decoded before anything else happens.
 
 ## Dependencies
 

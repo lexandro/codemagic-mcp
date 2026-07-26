@@ -57,8 +57,14 @@ Every string the server returns passes through, in this order:
    base64-encoded credentials.
 5. `key=value` and `"key": "value"` pairs whose key is sensitive → value replaced, key kept.
 6. Credentials embedded in URLs (`https://user:pass@host`) → credential replaced.
-7. Query strings on URLs that plausibly carry a signature → replaced. Codemagic artifact download
-   URLs are pre-signed and grant access **without** the API token.
+7. Query strings on URLs that plausibly carry a signature → replaced.
+8. Base64 runs in the URL-safe alphabet (`-` and `_` instead of `+` and `/`) → replaced. This is
+   the shape Codemagic uses to sign artifact download URLs, and it puts the signature in the URL
+   **path**, where there is no query string to strip.
+
+A pre-signed artifact URL grants download access **without** the API token, so `list_artifacts`
+does not return one at all — names, sizes and types only. Redaction rule 8 is the backstop for a
+signed URL arriving through some other path, such as a build script echoing one into its log.
 
 Sensitive keys are matched **per word**, not per substring: `Authorization`, `x-auth-token`, and
 `APP_STORE_CONNECT_PRIVATE_KEY` match, while `author_name` does not. Matching substrings would

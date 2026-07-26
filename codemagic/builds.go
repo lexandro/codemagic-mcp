@@ -49,12 +49,14 @@ type Build struct {
 	Artifacts             []Artifact
 }
 
-// Artifact describes what a build produced. Content is never fetched.
+// Artifact describes what a build produced. Content is never fetched, and the download URL is
+// deliberately absent: Codemagic pre-signs it and puts the signature in the *path*, so there is
+// no query to strip and anyone with the link can download a signed build. Names, sizes, and
+// types are what an agent needs to reason about a build; downloading is a human's job.
 type Artifact struct {
 	Name        string
 	SizeBytes   int64
 	Type        string
-	URL         string
 	VersionName string
 	VersionCode string
 }
@@ -251,7 +253,6 @@ func (b v3Build) toBuild() Build {
 			Name:        raw.Name,
 			SizeBytes:   raw.SizeInBytes,
 			Type:        raw.Type,
-			URL:         stripQuery(raw.ShortLivedDownloadURL),
 			VersionName: raw.VersionName,
 			VersionCode: raw.VersionCode,
 		})
@@ -318,11 +319,4 @@ func parseAPITime(value string) time.Time {
 func firstLine(text string) string {
 	line, _, _ := strings.Cut(strings.TrimSpace(text), "\n")
 	return strings.TrimSpace(line)
-}
-
-// stripQuery removes the signature from a pre-signed artifact URL. The redaction middleware
-// would catch it anyway; doing it here means the value is clean before it is ever formatted.
-func stripQuery(rawURL string) string {
-	base, _, _ := strings.Cut(rawURL, "?")
-	return base
 }

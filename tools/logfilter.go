@@ -2,6 +2,7 @@ package tools
 
 import (
 	"fmt"
+	"html"
 	"regexp"
 	"strings"
 
@@ -23,6 +24,11 @@ const (
 	// characters long whose tail carries no diagnostic value, and 120 of them is most of the
 	// default answer's budget.
 	maxLineRunes = 300
+
+	// maxErrorLineRunes is the wider cap for a line that matched the failure heuristics. Those
+	// are the lines worth their length: Apple's validation errors in particular carry the fix
+	// at the end of a long sentence.
+	maxErrorLineRunes = 700
 
 	// maxMatchLines bounds a grep result.
 	maxMatchLines = 400
@@ -58,6 +64,12 @@ var errorLinePatterns = []*regexp.Regexp{
 // overhead in a model's context.
 var ansiEscape = regexp.MustCompile(`\x1b\[[0-9;?]*[a-zA-Z]|\x1b\][^\x07\x1b]*(\x07|\x1b\\)`)
 
+// htmlTag matches the markup Codemagic wraps coloured log lines in, for example
+// `<span style="color:#268BD2">…</span>`. Codemagic HTML-escapes the log content itself, so a
+// surviving raw tag is always markup and never something a build printed. The match is bounded
+// to a single line so a stray angle bracket cannot swallow the rest of the log.
+var htmlTag = regexp.MustCompile(`</?[a-zA-Z][^>\n]{0,300}>`)
+
 // structuralLine matches Codemagic's own section headers and the shell echoes of the commands
 // it runs. They are useful context in the body but make a poor headline diagnosis.
 var structuralLine = regexp.MustCompile(`^\s*(==+ .* ==+|\$ )`)
@@ -81,8 +93,9 @@ type logFilterResult struct {
 	FirstError string
 }
 
-// preprocessLog turns a raw step log into the lines worth considering: ANSI stripped, carriage
-// return progress spam collapsed, and repeated identical lines folded into a counter.
+// preprocessLog turns a raw step log into the lines worth considering: HTML markup and ANSI
+// escapes stripped, carriage-return progress spam collapsed, repeated identical lines folded,
+// and each line capped — generously for a line that looks like a failure, tightly for the rest.
 func preprocessLog(raw string) []string {
 	raw = strings.ReplaceAll(raw, "\r\n", "\n")
 	var lines []string
@@ -93,8 +106,11 @@ func preprocessLog(raw string) []string {
 			line = line[index+1:]
 		}
 		line = ansiEscape.ReplaceAllString(line, "")
+		// Strip the markup first, then unescape: Codemagic escapes log content, so a `&gt;` is
+		// a literal `>` that a build printed and must survive.
+		line = html.UnescapeString(htmlTag.ReplaceAllString(line, ""))
 		line = strings.TrimRight(line, " \t")
-		line = clipText(line, maxLineRunes)
+		line = clipText(line, lineCapFor(line))
 
 		if last := len(lines) - 1; last >= 0 && lines[last] == line && line != "" {
 			continue // fold an exact repeat into the previous line
@@ -107,6 +123,14 @@ func preprocessLog(raw string) []string {
 		lines = lines[:len(lines)-1]
 	}
 	return lines
+}
+
+// lineCapFor gives a line that looks like a failure more room than build noise gets.
+func lineCapFor(line string) int {
+	if isErrorLine(line) {
+		return maxErrorLineRunes
+	}
+	return maxLineRunes
 }
 
 // isErrorLine reports whether a line matches the built-in failure heuristics.

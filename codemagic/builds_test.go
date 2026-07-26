@@ -118,8 +118,8 @@ func Test_GetBuild_ShapesDetail(t *testing.T) {
 	if len(build.Artifacts) != 1 {
 		t.Fatalf("expected 1 artifact, got %d", len(build.Artifacts))
 	}
-	if got := build.Artifacts[0].URL; got != "https://api.codemagic.io/artifacts/x/Runner.ipa" {
-		t.Errorf("the artifact signature must be stripped, got %q", got)
+	if build.Artifacts[0].Name != "Runner.ipa" || build.Artifacts[0].SizeBytes != 45088768 {
+		t.Errorf("artifact = %+v", build.Artifacts[0])
 	}
 }
 

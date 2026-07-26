@@ -322,3 +322,58 @@ func Test_PreprocessLog_CapsLineLength(t *testing.T) {
 		t.Errorf("short lines must pass through unchanged, got %q", lines[1])
 	}
 }
+
+// Test_PreprocessLog_StripsCodemagicHTML covers a format a live build revealed: Codemagic wraps
+// coloured log lines in HTML and escapes the content, so a raw log line looks like
+// `<span style="color:#268BD2">&gt; app-store-connect publish …</span>`. Left alone that is pure
+// token waste, and the escaped characters read wrong.
+func Test_PreprocessLog_StripsCodemagicHTML(t *testing.T) {
+	raw := `<span style="color:#268BD2">&gt; app-store-connect publish --path /build/app.ipa</span>` + "\n" +
+		`<span style="color:#D30102">Failed to publish /build/app.ipa</span>` + "\n" +
+		`plain line with a &lt;literal&gt; angle bracket` + "\n"
+
+	lines := preprocessLog(raw)
+	want := []string{
+		"> app-store-connect publish --path /build/app.ipa",
+		"Failed to publish /build/app.ipa",
+		"plain line with a <literal> angle bracket",
+	}
+
+	if len(lines) != len(want) {
+		t.Fatalf("got %d lines %q, want %d", len(lines), lines, len(want))
+	}
+	for index, line := range lines {
+		if line != want[index] {
+			t.Errorf("line %d = %q, want %q", index, line, want[index])
+		}
+	}
+}
+
+func Test_PreprocessLog_HTMLStrippingIsBoundedToOneLine(t *testing.T) {
+	// A stray angle bracket must not swallow the rest of the log.
+	lines := preprocessLog("value < 10 and rising\nsecond line survives\n")
+	if len(lines) != 2 || lines[1] != "second line survives" {
+		t.Errorf("got %q", lines)
+	}
+}
+
+// Test_PreprocessLog_ErrorLinesGetMoreRoom covers a real truncation: Apple's App Store validation
+// errors put the fix at the end of a long sentence, and the ordinary line cap cut it off.
+func Test_PreprocessLog_ErrorLinesGetMoreRoom(t *testing.T) {
+	appleError := "*** Error: [ContentDelivery.Uploader] Validation failed (409) SDK version issue. " +
+		strings.Repeat("padding text that pushes the sentence past the ordinary cap. ", 6) +
+		"in order to be uploaded to App Store Connect."
+	noise := "CompileSwift " + strings.Repeat("x", 500)
+
+	lines := preprocessLog(appleError + "\n" + noise + "\n")
+
+	if !strings.Contains(lines[0], "App Store Connect") {
+		t.Errorf("the end of an error line is where the fix is, and it was cut:\n%s", lines[0])
+	}
+	if len([]rune(lines[0])) > maxErrorLineRunes+1 {
+		t.Errorf("error lines are still capped, got %d runes", len([]rune(lines[0])))
+	}
+	if len([]rune(lines[1])) > maxLineRunes+1 {
+		t.Errorf("build noise must keep the tight cap, got %d runes", len([]rune(lines[1])))
+	}
+}

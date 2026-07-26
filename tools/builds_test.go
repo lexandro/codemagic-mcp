@@ -32,7 +32,7 @@ func sampleBuild() codemagic.Build {
 		Platforms:             []string{"ios"},
 		AppStoreConnectStatus: "processing",
 		Artifacts: []codemagic.Artifact{
-			{Name: "Runner.ipa", SizeBytes: 45088768, Type: "ipa", URL: "https://api.codemagic.io/artifacts/x/Runner.ipa", VersionName: "1.4.2", VersionCode: "42"},
+			{Name: "Runner.ipa", SizeBytes: 45088768, Type: "ipa", VersionName: "1.4.2", VersionCode: "42"},
 		},
 	}
 }

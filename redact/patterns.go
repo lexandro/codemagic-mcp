@@ -24,6 +24,11 @@ var (
 	// certificates that a script echoed after decoding a Codemagic environment variable.
 	base64BlobPattern = regexp.MustCompile(`[A-Za-z0-9+/]{120,}={0,2}`)
 
+	// base64URLBlobPattern matches the URL-safe alphabet. Codemagic signs artifact download
+	// links by putting a blob of this shape in the URL *path*, where there is no query to
+	// strip — a live build turned up exactly that.
+	base64URLBlobPattern = regexp.MustCompile(`[A-Za-z0-9_-]{120,}={0,2}`)
+
 	// keyValuePattern matches `key: value`, `key=value`, and `"key": "value"`. Whether the key
 	// is actually sensitive is decided by IsSensitiveKey, not by this pattern.
 	keyValuePattern = regexp.MustCompile(`(?i)("?)([A-Za-z][A-Za-z0-9_.-]{1,60})("?)(\s*[:=]\s*)("[^"\n]*"|'[^'\n]*'|[^\s,;)}\]]+)`)
