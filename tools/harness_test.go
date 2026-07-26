@@ -17,6 +17,11 @@ import (
 // newToolSession wires a real MCP server — redaction middleware and all — to a fake Codemagic,
 // and returns a connected client session. Tests that use it exercise the same path a real agent
 // does, rather than calling handler internals.
+//
+// This overlaps with newAgent in the test package on purpose. That one drives a full fake
+// Codemagic through complete scenarios; this one lets a single test supply exactly the upstream
+// response it is about — a 208 on cancel, a closed build gate — without teaching the shared fake
+// another knob. Sharing them would mean exporting a testing helper from a production package.
 func newToolSession(t *testing.T, handler http.HandlerFunc, allowBuilds bool) *mcp.ClientSession {
 	t.Helper()
 
