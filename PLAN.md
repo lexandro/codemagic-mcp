@@ -310,7 +310,7 @@ account and confirm an iOS build can be triggered, polled, and diagnosed end to 
 
 - **v1.0.0** — 2026-07-26. Public GitHub: https://github.com/lexandro/codemagic-mcp
   Binaries for linux/darwin/windows on amd64 and arm64, with SHA-256 checksums.
-  GitLab () stays the development remote; GitHub () is the public mirror.
+  GitLab (`origin`) stays the development remote; GitHub (`github`) is the public mirror.
 
 ## Out of scope
 
