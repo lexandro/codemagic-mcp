@@ -46,6 +46,9 @@ type Config struct {
 	APIToken         string
 	Timeout          time.Duration
 	MaxResponseBytes int64
+	// MaxLogBytes caps a single build step log. Logs get their own, larger cap because they
+	// are the one response that is legitimately megabytes long.
+	MaxLogBytes int64
 }
 
 // Client talks to both Codemagic APIs.
@@ -55,6 +58,7 @@ type Client struct {
 	baseURLV1        string
 	baseURLV3        string
 	maxResponseBytes int64
+	maxLogBytes      int64
 	// sleep is time.Sleep in production and a no-op in tests, so retry paths stay fast.
 	sleep func(time.Duration)
 }
@@ -77,6 +81,9 @@ func newClient(config Config, baseURLV1, baseURLV3 string, sleep func(time.Durat
 	if config.MaxResponseBytes <= 0 {
 		config.MaxResponseBytes = DefaultMaxResponseBytes
 	}
+	if config.MaxLogBytes <= 0 {
+		config.MaxLogBytes = DefaultMaxLogBytes
+	}
 
 	allowed := allowedHosts(baseURLV1, baseURLV3)
 	httpClient := &http.Client{
@@ -96,6 +103,7 @@ func newClient(config Config, baseURLV1, baseURLV3 string, sleep func(time.Durat
 		baseURLV1:        strings.TrimSuffix(baseURLV1, "/"),
 		baseURLV3:        strings.TrimSuffix(baseURLV3, "/"),
 		maxResponseBytes: config.MaxResponseBytes,
+		maxLogBytes:      config.MaxLogBytes,
 		sleep:            sleep,
 	}
 }
@@ -141,16 +149,19 @@ type request struct {
 	idempotent bool
 	// maxBytes overrides the client-wide response cap; used by the log fetcher.
 	maxBytes int64
-	// statusOnly means only the HTTP status matters: the body is capped tightly and a
-	// truncated read is expected rather than an error.
+	// statusOnly means only the HTTP status matters: the body is capped tightly.
 	statusOnly bool
+	// allowTruncation returns a clipped body with a flag instead of failing. Build logs use
+	// this: half a log is useful, an error instead of one is not.
+	allowTruncation bool
 }
 
 // statusOnlyMaxBytes is enough to carry an error body, and nothing more.
 const statusOnlyMaxBytes = 4096
 
-// do performs the request with bounded retries and returns the response body.
-func (c *Client) do(ctx context.Context, spec request) ([]byte, error) {
+// do performs the request with bounded retries and returns the response body, plus whether
+// the body was clipped by the size cap.
+func (c *Client) do(ctx context.Context, spec request) ([]byte, bool, error) {
 	endpoint := spec.base + spec.path
 	if len(spec.query) > 0 {
 		endpoint += "?" + spec.query.Encode()
@@ -170,27 +181,27 @@ func (c *Client) do(ctx context.Context, spec request) ([]byte, error) {
 			c.sleep(backoffDelay(attempt))
 		}
 
-		body, err := c.attempt(ctx, spec, endpoint, host)
+		body, truncated, err := c.attempt(ctx, spec, endpoint, host)
 		if err == nil {
-			return body, nil
+			return body, truncated, nil
 		}
 		lastErr = err
 
 		var apiErr *APIError
 		if !errors.As(err, &apiErr) || apiErr.Class != ClassTransient {
-			return nil, err
+			return nil, false, err
 		}
 		if ctx.Err() != nil {
-			return nil, err
+			return nil, false, err
 		}
 	}
-	return nil, lastErr
+	return nil, false, lastErr
 }
 
-func (c *Client) attempt(ctx context.Context, spec request, endpoint, host string) ([]byte, error) {
+func (c *Client) attempt(ctx context.Context, spec request, endpoint, host string) ([]byte, bool, error) {
 	httpRequest, err := http.NewRequestWithContext(ctx, spec.method, endpoint, spec.body)
 	if err != nil {
-		return nil, &APIError{
+		return nil, false, &APIError{
 			Class:   ClassFatal,
 			Summary: "could not build the API request",
 			Action:  "Report this as a bug — it is not caused by your input",
@@ -206,7 +217,7 @@ func (c *Client) attempt(ctx context.Context, spec request, endpoint, host strin
 
 	response, err := c.httpClient.Do(httpRequest)
 	if err != nil {
-		return nil, NetworkError(host, err)
+		return nil, false, NetworkError(host, err)
 	}
 	defer response.Body.Close()
 
@@ -218,21 +229,21 @@ func (c *Client) attempt(ctx context.Context, spec request, endpoint, host strin
 	}
 	body, truncated, err := readCapped(response.Body, limit)
 	if err != nil {
-		return nil, NetworkError(host, err)
+		return nil, false, NetworkError(host, err)
 	}
 
 	if response.StatusCode < 200 || response.StatusCode >= 300 {
-		return nil, ClassifyHTTPError(response.StatusCode, host, string(body), response.Header.Get("Retry-After"))
+		return nil, false, ClassifyHTTPError(response.StatusCode, host, string(body), response.Header.Get("Retry-After"))
 	}
-	if truncated && !spec.statusOnly {
-		return nil, &APIError{
+	if truncated && !spec.statusOnly && !spec.allowTruncation {
+		return nil, false, &APIError{
 			Class:   ClassDegraded,
 			Summary: fmt.Sprintf("response from %s exceeded the %d byte limit", host, limit),
 			Action:  "Narrow the request — use a smaller limit, or fetch a single build or step instead of a range",
 			Details: fmt.Sprintf("%s %s", spec.method, spec.path),
 		}
 	}
-	return body, nil
+	return body, truncated, nil
 }
 
 // readCapped reads at most limit bytes and reports whether more was available.

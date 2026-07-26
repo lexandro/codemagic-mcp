@@ -24,7 +24,7 @@ func newTestClient(t *testing.T, handler http.HandlerFunc) (*Client, *httptest.S
 func Test_NewClient_BlocksNonCodemagicHosts(t *testing.T) {
 	client := NewClient(Config{APIToken: testToken})
 
-	_, err := client.do(context.Background(), request{
+	_, _, err := client.do(context.Background(), request{
 		method: "GET",
 		base:   "https://evil.example.com",
 		path:   "/steal",
@@ -56,7 +56,7 @@ func Test_NewClient_AllowsBothCodemagicHosts(t *testing.T) {
 func Test_NewClient_RefusesPlainHTTPToCodemagic(t *testing.T) {
 	client := NewClient(Config{APIToken: testToken})
 
-	_, err := client.do(context.Background(), request{
+	_, _, err := client.do(context.Background(), request{
 		method: "GET",
 		base:   "http://" + HostV1,
 		path:   "/apps",
@@ -74,7 +74,7 @@ func Test_Do_SendsAuthHeader(t *testing.T) {
 		w.Write([]byte(`{"ok":true}`))
 	})
 
-	if _, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x"}); err != nil {
+	if _, _, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x"}); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if seenToken != testToken {
@@ -95,7 +95,7 @@ func Test_Do_RetriesTransientErrors(t *testing.T) {
 		w.Write([]byte(`{"ok":true}`))
 	})
 
-	body, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x", idempotent: true})
+	body, _, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x", idempotent: true})
 	if err != nil {
 		t.Fatalf("expected the third attempt to succeed, got: %v", err)
 	}
@@ -114,7 +114,7 @@ func Test_Do_DoesNotRetryNonIdempotentRequests(t *testing.T) {
 		w.WriteHeader(http.StatusInternalServerError)
 	})
 
-	_, err := client.do(context.Background(), request{method: "POST", base: client.baseURLV1, path: "/builds"})
+	_, _, err := client.do(context.Background(), request{method: "POST", base: client.baseURLV1, path: "/builds"})
 	if err == nil {
 		t.Fatal("expected an error")
 	}
@@ -130,7 +130,7 @@ func Test_Do_DoesNotRetryFatalErrors(t *testing.T) {
 		w.WriteHeader(http.StatusUnauthorized)
 	})
 
-	_, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x", idempotent: true})
+	_, _, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x", idempotent: true})
 	if err == nil {
 		t.Fatal("expected an error")
 	}
@@ -145,7 +145,7 @@ func Test_Do_CapsResponseSize(t *testing.T) {
 	})
 	client.maxResponseBytes = 100
 
-	_, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x"})
+	_, _, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x"})
 	if err == nil {
 		t.Fatal("expected an oversized response to be reported")
 	}
@@ -160,7 +160,7 @@ func Test_Do_StatusOnlyToleratesTruncation(t *testing.T) {
 		w.Write([]byte(strings.Repeat("a", statusOnlyMaxBytes*2)))
 	})
 
-	if _, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV1, path: "/apps", statusOnly: true}); err != nil {
+	if _, _, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV1, path: "/apps", statusOnly: true}); err != nil {
 		t.Errorf("a status-only probe must not fail on a large body: %v", err)
 	}
 }
@@ -170,7 +170,7 @@ func Test_Do_ClassifiesNetworkFailureAsTransient(t *testing.T) {
 	client := NewClientForTesting(Config{APIToken: testToken}, testServer.URL)
 	testServer.Close() // nothing is listening any more
 
-	_, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x", idempotent: true})
+	_, _, err := client.do(context.Background(), request{method: "GET", base: client.baseURLV3, path: "/x", idempotent: true})
 	apiError, ok := err.(*APIError)
 	if !ok {
 		t.Fatalf("expected an APIError, got %v", err)

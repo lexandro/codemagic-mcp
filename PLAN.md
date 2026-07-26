@@ -213,8 +213,8 @@ The riskiest part first: if redaction or the host allowlist is wrong, nothing el
 
 ### Phase 3 — `get_build_log` (the hot path)
 
-- [ ] 3.1 `codemagic/logs.go` — fetch one step's raw log, streaming with a byte cap
-- [ ] 3.2 `tools/logfilter.go`:
+- [x] 3.1 `codemagic/logs.go` — fetch one step's raw log, streaming with a byte cap
+- [x] 3.2 `tools/logfilter.go`:
       - default: resolve the **failing step** via `builds/:id/actions` (first `status=failed`;
         if none and the build failed, the last non-skipped step)
       - return that step's last `tailLines` (default 120) **plus** heuristic error lines
@@ -225,10 +225,10 @@ The riskiest part first: if redaction or the host allowlist is wrong, nothing el
       - explicit modes: `step`, `grep`, `tailLines`, `full: true`
       - `full: true` still capped by a byte budget with a `[clipped: X/Y bytes]` marker
       - dedupe adjacent identical lines; strip ANSI escapes and progress-bar spam
-- [ ] 3.3 `tools/log.go` — handler; `summary` output leads with step name + status, then lines
-- [ ] 3.4 Tests against a realistic ~2 MB fixture log containing a code-signing failure **and**
+- [x] 3.3 `tools/log.go` — handler; `summary` output leads with step name + status, then lines
+- [x] 3.4 Tests against a realistic ~2 MB fixture log containing a code-signing failure **and**
       embedded secrets; asserts compact output, correct step selection, and zero secret leakage
-- [ ] 3.5 **Gate:** review, simplify, vet, test, commit, push
+- [x] 3.5 **Gate:** review, simplify, vet, test, commit, push
 
 ### Phase 4 — Mutating tools behind the gate
 

@@ -129,7 +129,7 @@ func (c *Client) ListBuilds(ctx context.Context, filter BuildFilter) ([]BuildSum
 		query.Set("tag", filter.Tag)
 	}
 
-	body, err := c.do(ctx, request{
+	body, _, err := c.do(ctx, request{
 		method:     "GET",
 		base:       c.baseURLV1,
 		path:       "/builds",
@@ -202,7 +202,7 @@ type v3Build struct {
 
 // GetBuild returns one build's detail from the typed v3 API.
 func (c *Client) GetBuild(ctx context.Context, buildID string) (Build, error) {
-	body, err := c.do(ctx, request{
+	body, _, err := c.do(ctx, request{
 		method:     "GET",
 		base:       c.baseURLV3,
 		path:       "/api/v3/builds/" + url.PathEscape(buildID),
@@ -261,7 +261,7 @@ func (b v3Build) toBuild() Build {
 
 // GetBuildActions returns the build's steps in execution order.
 func (c *Client) GetBuildActions(ctx context.Context, buildID string) ([]BuildAction, error) {
-	body, err := c.do(ctx, request{
+	body, _, err := c.do(ctx, request{
 		method:     "GET",
 		base:       c.baseURLV3,
 		path:       "/api/v3/builds/" + url.PathEscape(buildID) + "/actions",
