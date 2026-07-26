@@ -172,33 +172,33 @@ Every phase ends with the same gate: **code review → refactor / dedupe / simpl
 ### Phase 0 — Bootstrap
 
 - [x] 0.1 Copy this plan to `C:\projects\mcp\codemagic-mcp\PLAN.md`; track progress there from now on
-- [ ] 0.2 `go mod init github.com/lexandro/codemagic-mcp`; add SDK v1.6.1
-- [ ] 0.3 `.gitignore`, `LICENSE` (MIT), `CHANGELOG.md` (Keep a Changelog, `0.1.0` unreleased)
-- [ ] 0.4 `CLAUDE.md` — tech stack, build/test commands, architecture, AI-optimized principles (adapt `rest-api-mcp/CLAUDE.md`)
-- [ ] 0.5 `README.md` skeleton with the privacy statement near the top
-- [ ] 0.6 `git init`; create **private** GitLab repo via `glab`; initial commit + push
+- [x] 0.2 `go mod init github.com/lexandro/codemagic-mcp`; add SDK v1.6.1
+- [x] 0.3 `.gitignore`, `LICENSE` (MIT), `CHANGELOG.md` (Keep a Changelog, `0.1.0` unreleased)
+- [x] 0.4 `CLAUDE.md` — tech stack, build/test commands, architecture, AI-optimized principles (adapt `rest-api-mcp/CLAUDE.md`)
+- [x] 0.5 `README.md` skeleton with the privacy statement near the top
+- [x] 0.6 `git init`; create **private** GitLab repo via `glab`; initial commit + push
 
 ### Phase 1 — Security core (client, redaction, status, register)
 
 The riskiest part first: if redaction or the host allowlist is wrong, nothing else matters.
 
-- [ ] 1.1 `redact/patterns.go` + `redact/redact.go` — the seven rules, single `Apply(string) string`
-- [ ] 1.2 `redact/redact_test.go` + `testdata/` fixtures: realistic-shaped `.p8` key, Google Play
+- [x] 1.1 `redact/patterns.go` + `redact/redact.go` — the seven rules, single `Apply(string) string`
+- [x] 1.2 `redact/redact_test.go` + `testdata/` fixtures: realistic-shaped `.p8` key, Google Play
       service-account JSON, base64 keystore, JWT, `https://user:pass@…`, signed artifact URL,
       and a Codemagic iOS build log excerpt. Includes the mandated test:
       **the raw `CODEMAGIC_API_TOKEN` value never survives any output path.**
-- [ ] 1.3 `codemagic/client.go` — allowlist RoundTripper, `x-auth-token`, 30s timeout, 5 MB body cap, retry with jitter
-- [ ] 1.4 `codemagic/errors.go` — status → class → `Error/Action/Details` three-line format
-- [ ] 1.5 `server/server.go` — server construction + **redaction middleware install**
-- [ ] 1.6 `main.go` — read `CODEMAGIC_API_TOKEN` (env only), validate presence/shape without echoing it, flags (`--timeout`, `--log-enabled`, `--log-file`), subcommand dispatch
-- [ ] 1.7 `register/` — copied from `rest-api-mcp`, extended to emit
+- [x] 1.3 `codemagic/client.go` — allowlist RoundTripper, `x-auth-token`, 30s timeout, 5 MB body cap, retry with jitter
+- [x] 1.4 `codemagic/errors.go` — status → class → `Error/Action/Details` three-line format
+- [x] 1.5 `server/server.go` — server construction + **redaction middleware install**
+- [x] 1.6 `main.go` — read `CODEMAGIC_API_TOKEN` (env only), validate presence/shape without echoing it, flags (`--timeout`, `--log-enabled`, `--log-file`), subcommand dispatch
+- [x] 1.7 `register/` — copied from `rest-api-mcp`, extended to emit
       `"env": {"CODEMAGIC_API_TOKEN": "${CODEMAGIC_API_TOKEN}"}` — a **reference**, so the secret
       is never written to disk; atomic write preserved
-- [ ] 1.8 `tools/status.go` — token present (length only, never characters), API reachable,
+- [x] 1.8 `tools/status.go` — token present (length only, never characters), API reachable,
       authenticated user/teams, `builds: enabled|disabled`, per-host reachability
-- [ ] 1.9 Tests: allowlist rejection, redirect-off-allowlist rejection, retry/backoff, error
+- [x] 1.9 Tests: allowlist rejection, redirect-off-allowlist rejection, retry/backoff, error
       classification, `register` output shape, middleware cannot be bypassed
-- [ ] 1.10 **Gate:** review, simplify, `go vet`, `go test ./...`, commit, push
+- [x] 1.10 **Gate:** review, simplify, `go vet`, `go test ./...`, commit, push
 
 ### Phase 2 — Read-only app & build tools
 

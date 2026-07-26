@@ -1,0 +1,31 @@
+== Building for iOS ==
+$ xcode-project use-profiles
+Configure code signing settings
+ - Certificate: iPhone Distribution: Example Ltd (9F8G7H6J5K)
+ - Provisioning profile: com.example.myapp AppStore
+$ echo $APP_STORE_CONNECT_PRIVATE_KEY
+-----BEGIN PRIVATE KEY-----
+MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgFAKEKEYNOTREALaaa
+bbbccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwww
+xxxyyyzzz012345678901234567890123456789012345678901234567890abcde
+-----END PRIVATE KEY-----
+$ export APP_STORE_CONNECT_ISSUER_ID=57246542-96fe-1a63-e053-0824d011072a
+$ curl -H "Authorization: Bearer eyJhbGciOiJFUzI1NiIsImtpZCI6IjJYOVI0SFhGMzQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiI1NzI0NjU0Mi05NmZlLTFhNjMtZTA1My0wODI0ZDAxMTA3MmEiLCJleHAiOjE2MjM5MDI0MDB9.SIGNATUREPLACEHOLDERNOTREALaaabbbcccdddeee" https://api.appstoreconnect.apple.com/v1/apps
+$ git clone https://ci-bot:glpat-EXAMPLENOTREALTOKEN99@gitlab.com/example/myapp.git
+Cloning into 'myapp'...
+$ flutter build ipa --release
+Running Xcode build...
+Xcode build done.                                           142.3s
+Failed to build iOS app
+Error (Xcode): No profiles for 'com.example.myapp' were found: Xcode couldn't find any iOS App Store provisioning profiles matching 'com.example.myapp'.
+
+Encountered error while building for device.
+xcodebuild: error: Unable to find a destination matching the provided destination specifier
+** BUILD FAILED **
+
+Command PhaseScriptExecution failed with a nonzero exit code
+Process completed with exit code 1
+== Publishing ==
+Artifact available at https://api.codemagic.io/artifacts/abc123/Runner.ipa?token=SIGNEDURLNOTREALaaaabbbbccccddddeeeeffff&expires=1750000000
+commit author_name: Jane Developer
+commit message: fix: bump build number
