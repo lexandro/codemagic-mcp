@@ -1,0 +1,19 @@
+# Build output
+codemagic-mcp
+codemagic-mcp.exe
+codemagic-mcp.exe~
+dist/
+
+# Logs (the server only writes one when --log-enabled is passed)
+*.log
+
+# Local environment — never commit a token
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
