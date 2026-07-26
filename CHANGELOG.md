@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/install.bat` and `scripts/install.sh`, which build and install to a stable location
+  separate from the repository. Registering the binary you are rebuilding deadlocks development
+  on Windows: a running MCP server holds an open handle on its own executable, so `go install`
+  fails as soon as any editor has the server loaded. Both scripts rename the old binary aside
+  instead of overwriting it, so an update succeeds while a client is still running the previous
+  version.
+
 ## [1.0.0] - 2026-07-26
 
 First release. An MCP server for Codemagic CI/CD, designed around token economy and secret

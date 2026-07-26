@@ -56,6 +56,9 @@ an agent to follow, with the expected output of each step.
 go install github.com/lexandro/codemagic-mcp@latest
 ```
 
+If you also develop this server, install it somewhere other than `go install`'s output
+directory — see [Installing alongside development](#installing-alongside-development).
+
 Or download a binary for your platform from the
 [releases page](https://github.com/lexandro/codemagic-mcp/releases). It is a single static
 executable with no runtime dependencies. Verify it against `checksums.txt` from the same
@@ -238,6 +241,34 @@ go vet ./...                   # vet
 go test ./...                  # everything, no live token needed
 go test ./test -run Test_TokenBudget -v    # regenerate the token budget table
 ```
+
+### Installing alongside development
+
+**Never register the binary you are rebuilding.** A running MCP server holds an open handle on
+its own executable, so on Windows the next `go install` fails with "Access is denied" as soon as
+any editor has the server loaded — and the editor that has it loaded is usually the one you are
+using to fix it.
+
+Keep the two apart: the dev build stays in the repository, and MCP clients point at an installed
+copy you update deliberately.
+
+```bash
+scripts/install.bat     # Windows      -> %LOCALAPPDATA%\Programs\codemagic-mcp\
+scripts/install.sh      # macOS/Linux  -> ~/.local/bin (override with CODEMAGIC_MCP_PREFIX)
+```
+
+Both build first, then install by renaming the old binary aside rather than overwriting it, so
+updating works **while a client is still running the previous version**. The client keeps using
+the renamed file until it restarts, then picks up the new one.
+
+Then register that path:
+
+```bash
+"$LOCALAPPDATA/Programs/codemagic-mcp/codemagic-mcp.exe" register project
+```
+
+If you only use this server and never modify it, none of this applies — `go install` or a release
+binary is fine.
 
 Tests never touch the network: they run against a fake Codemagic and a real MCP session, so the
 redaction middleware and the protocol layer are exercised the same way an agent would.
