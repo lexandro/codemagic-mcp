@@ -22,7 +22,7 @@ type StepLog struct {
 // Codemagic web UI uses it. It returns text/plain, not JSON, and its shape may change without
 // notice, so nothing here parses the body.
 func (c *Client) GetStepLog(ctx context.Context, buildID, stepID string) (StepLog, error) {
-	body, truncated, err := c.do(ctx, request{
+	result, err := c.do(ctx, request{
 		method:          "GET",
 		base:            c.baseURLV1,
 		path:            "/builds/" + url.PathEscape(buildID) + "/step/" + url.PathEscape(stepID),
@@ -33,5 +33,5 @@ func (c *Client) GetStepLog(ctx context.Context, buildID, stepID string) (StepLo
 	if err != nil {
 		return StepLog{}, err
 	}
-	return StepLog{Text: string(body), Clipped: truncated}, nil
+	return StepLog{Text: string(result.Body), Clipped: result.Truncated}, nil
 }

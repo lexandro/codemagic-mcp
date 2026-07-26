@@ -232,14 +232,14 @@ The riskiest part first: if redaction or the host allowlist is wrong, nothing el
 
 ### Phase 4 — Mutating tools behind the gate
 
-- [ ] 4.1 `tools/mutate.go` — `start_build` (appId, workflowId, branch|tag, optional
+- [x] 4.1 `tools/mutate.go` — `start_build` (appId, workflowId, branch|tag, optional
       environment **group names**, labels, instanceType) → `buildId`; `cancel_build`
-- [ ] 4.2 Gate on `CODEMAGIC_MCP_ALLOW_BUILDS=true`. When disabled the tools are still
+- [x] 4.2 Gate on `CODEMAGIC_MCP_ALLOW_BUILDS=true`. When disabled the tools are still
       **registered** but refuse with a clear, actionable explanation (an unregistered tool makes
       the agent guess; a refusing tool teaches it). Never auto-retried.
-- [ ] 4.3 Tests: gate off → refusal + `IsError`, gate on → correct request body, HTTP 208 on
+- [x] 4.3 Tests: gate off → refusal + `IsError`, gate on → correct request body, HTTP 208 on
       cancel of a finished build handled as a friendly message, no retry on `POST /builds`
-- [ ] 4.4 **Gate:** review, simplify, vet, test, commit, push
+- [x] 4.4 **Gate:** review, simplify, vet, test, commit, push
 
 ### Phase 5 — Docs, CI, measured token budget, BDD scenarios
 

@@ -159,9 +159,17 @@ type request struct {
 // statusOnlyMaxBytes is enough to carry an error body, and nothing more.
 const statusOnlyMaxBytes = 4096
 
-// do performs the request with bounded retries and returns the response body, plus whether
-// the body was clipped by the size cap.
-func (c *Client) do(ctx context.Context, spec request) ([]byte, bool, error) {
+// response is what a successful call yields. It is a struct rather than a tuple because
+// different callers need different parts of it: most want only Body, the log fetcher needs
+// Truncated, and cancel_build needs StatusCode to recognise Codemagic's "already finished".
+type response struct {
+	Body       []byte
+	StatusCode int
+	Truncated  bool
+}
+
+// do performs the request with bounded retries.
+func (c *Client) do(ctx context.Context, spec request) (response, error) {
 	endpoint := spec.base + spec.path
 	if len(spec.query) > 0 {
 		endpoint += "?" + spec.query.Encode()
@@ -181,27 +189,27 @@ func (c *Client) do(ctx context.Context, spec request) ([]byte, bool, error) {
 			c.sleep(backoffDelay(attempt))
 		}
 
-		body, truncated, err := c.attempt(ctx, spec, endpoint, host)
+		result, err := c.attempt(ctx, spec, endpoint, host)
 		if err == nil {
-			return body, truncated, nil
+			return result, nil
 		}
 		lastErr = err
 
 		var apiErr *APIError
 		if !errors.As(err, &apiErr) || apiErr.Class != ClassTransient {
-			return nil, false, err
+			return response{}, err
 		}
 		if ctx.Err() != nil {
-			return nil, false, err
+			return response{}, err
 		}
 	}
-	return nil, false, lastErr
+	return response{}, lastErr
 }
 
-func (c *Client) attempt(ctx context.Context, spec request, endpoint, host string) ([]byte, bool, error) {
+func (c *Client) attempt(ctx context.Context, spec request, endpoint, host string) (response, error) {
 	httpRequest, err := http.NewRequestWithContext(ctx, spec.method, endpoint, spec.body)
 	if err != nil {
-		return nil, false, &APIError{
+		return response{}, &APIError{
 			Class:   ClassFatal,
 			Summary: "could not build the API request",
 			Action:  "Report this as a bug — it is not caused by your input",
@@ -215,11 +223,11 @@ func (c *Client) attempt(ctx context.Context, spec request, endpoint, host strin
 		httpRequest.Header.Set("Content-Type", "application/json")
 	}
 
-	response, err := c.httpClient.Do(httpRequest)
+	httpResponse, err := c.httpClient.Do(httpRequest)
 	if err != nil {
-		return nil, false, NetworkError(host, err)
+		return response{}, NetworkError(host, err)
 	}
-	defer response.Body.Close()
+	defer httpResponse.Body.Close()
 
 	limit := spec.maxBytes
 	if spec.statusOnly {
@@ -227,23 +235,23 @@ func (c *Client) attempt(ctx context.Context, spec request, endpoint, host strin
 	} else if limit <= 0 {
 		limit = c.maxResponseBytes
 	}
-	body, truncated, err := readCapped(response.Body, limit)
+	body, truncated, err := readCapped(httpResponse.Body, limit)
 	if err != nil {
-		return nil, false, NetworkError(host, err)
+		return response{}, NetworkError(host, err)
 	}
 
-	if response.StatusCode < 200 || response.StatusCode >= 300 {
-		return nil, false, ClassifyHTTPError(response.StatusCode, host, string(body), response.Header.Get("Retry-After"))
+	if httpResponse.StatusCode < 200 || httpResponse.StatusCode >= 300 {
+		return response{}, ClassifyHTTPError(httpResponse.StatusCode, host, string(body), httpResponse.Header.Get("Retry-After"))
 	}
 	if truncated && !spec.statusOnly && !spec.allowTruncation {
-		return nil, false, &APIError{
+		return response{}, &APIError{
 			Class:   ClassDegraded,
 			Summary: fmt.Sprintf("response from %s exceeded the %d byte limit", host, limit),
 			Action:  "Narrow the request — use a smaller limit, or fetch a single build or step instead of a range",
 			Details: fmt.Sprintf("%s %s", spec.method, spec.path),
 		}
 	}
-	return body, truncated, nil
+	return response{Body: body, StatusCode: httpResponse.StatusCode, Truncated: truncated}, nil
 }
 
 // readCapped reads at most limit bytes and reports whether more was available.

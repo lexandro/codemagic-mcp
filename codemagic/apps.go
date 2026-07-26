@@ -72,7 +72,7 @@ func (a v1App) toApp() App {
 // ListApps returns the applications the token can see, optionally filtered by name.
 // The filter is applied here rather than upstream because the legacy endpoint has none.
 func (c *Client) ListApps(ctx context.Context, nameFilter string) ([]App, error) {
-	body, _, err := c.do(ctx, request{
+	result, err := c.do(ctx, request{
 		method:     "GET",
 		base:       c.baseURLV1,
 		path:       "/apps",
@@ -85,7 +85,7 @@ func (c *Client) ListApps(ctx context.Context, nameFilter string) ([]App, error)
 	var payload struct {
 		Applications []v1App `json:"applications"`
 	}
-	if err := json.Unmarshal(body, &payload); err != nil {
+	if err := json.Unmarshal(result.Body, &payload); err != nil {
 		return nil, decodeError("app list", err)
 	}
 
@@ -103,7 +103,7 @@ func (c *Client) ListApps(ctx context.Context, nameFilter string) ([]App, error)
 // GetApp returns one app's configuration, including its variable group names.
 // A failure to read variable groups is not fatal: the rest of the answer is still useful.
 func (c *Client) GetApp(ctx context.Context, appID string) (AppDetail, error) {
-	body, _, err := c.do(ctx, request{
+	result, err := c.do(ctx, request{
 		method:     "GET",
 		base:       c.baseURLV1,
 		path:       "/apps/" + url.PathEscape(appID),
@@ -116,7 +116,7 @@ func (c *Client) GetApp(ctx context.Context, appID string) (AppDetail, error) {
 	var payload struct {
 		Application v1App `json:"application"`
 	}
-	if err := json.Unmarshal(body, &payload); err != nil {
+	if err := json.Unmarshal(result.Body, &payload); err != nil {
 		return AppDetail{}, decodeError("app", err)
 	}
 
@@ -134,7 +134,7 @@ func (c *Client) GetApp(ctx context.Context, appID string) (AppDetail, error) {
 // listVariableGroupNames returns group names only. The v3 variable-group schema carries no
 // values, and the endpoint that does is never called from this server.
 func (c *Client) listVariableGroupNames(ctx context.Context, appID string) ([]string, error) {
-	body, _, err := c.do(ctx, request{
+	result, err := c.do(ctx, request{
 		method:     "GET",
 		base:       c.baseURLV3,
 		path:       "/api/v3/apps/" + url.PathEscape(appID) + "/variable-groups",
@@ -150,7 +150,7 @@ func (c *Client) listVariableGroupNames(ctx context.Context, appID string) ([]st
 			Name string `json:"name"`
 		} `json:"data"`
 	}
-	if err := json.Unmarshal(body, &payload); err != nil {
+	if err := json.Unmarshal(result.Body, &payload); err != nil {
 		return nil, decodeError("variable groups", err)
 	}
 

@@ -29,6 +29,7 @@ func RegisterAll(mcpServer *mcp.Server, options Options) {
 	registerBuilds(mcpServer, options)
 	registerArtifacts(mcpServer, options)
 	registerLog(mcpServer, options)
+	registerMutations(mcpServer, options)
 }
 
 // textResult wraps plain text as a successful tool result.

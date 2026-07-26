@@ -24,7 +24,7 @@ type userEnvelope struct {
 // Neither probe retries: status reports the state right now, and a caller waiting on a health
 // check should not sit through a backoff schedule.
 func (c *Client) GetUserID(ctx context.Context) (string, error) {
-	body, _, err := c.do(ctx, request{
+	result, err := c.do(ctx, request{
 		method: "GET",
 		base:   c.baseURLV3,
 		path:   "/api/v3/user",
@@ -34,7 +34,7 @@ func (c *Client) GetUserID(ctx context.Context) (string, error) {
 	}
 
 	var envelope userEnvelope
-	if err := json.Unmarshal(body, &envelope); err != nil {
+	if err := json.Unmarshal(result.Body, &envelope); err != nil {
 		return "", decodeError("user", err)
 	}
 	return envelope.Data.ID, nil
@@ -43,7 +43,7 @@ func (c *Client) GetUserID(ctx context.Context) (string, error) {
 // PingV1 checks that the legacy host answers and accepts the token. Only the status code
 // matters, so the body is capped tightly and truncation is expected.
 func (c *Client) PingV1(ctx context.Context) error {
-	_, _, err := c.do(ctx, request{
+	_, err := c.do(ctx, request{
 		method:     "GET",
 		base:       c.baseURLV1,
 		path:       "/apps",
