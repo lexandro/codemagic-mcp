@@ -1,5 +1,7 @@
 # codemagic-mcp
 
+[![CI](https://github.com/lexandro/codemagic-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/lexandro/codemagic-mcp/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/lexandro/codemagic-mcp.svg)](https://pkg.go.dev/github.com/lexandro/codemagic-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP Compatible](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io)
 
@@ -54,8 +56,10 @@ an agent to follow, with the expected output of each step.
 go install github.com/lexandro/codemagic-mcp@latest
 ```
 
-Or download a binary for your platform from the releases page. It is a single static executable
-with no runtime dependencies.
+Or download a binary for your platform from the
+[releases page](https://github.com/lexandro/codemagic-mcp/releases). It is a single static
+executable with no runtime dependencies. Verify it against `checksums.txt` from the same
+release — you are about to give this binary an API token.
 
 ## Configure
 

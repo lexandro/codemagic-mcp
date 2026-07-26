@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.0] - unreleased
+## [1.0.0] - 2026-07-26
 
 First release. An MCP server for Codemagic CI/CD, designed around token economy and secret
 privacy.

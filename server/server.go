@@ -16,7 +16,7 @@ import (
 )
 
 // Version is reported to the MCP client during initialization.
-const Version = "0.1.0"
+const Version = "1.0.0"
 
 // New returns the MCP server with redaction already installed.
 func New(redactor *redact.Redactor) *mcp.Server {

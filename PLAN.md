@@ -276,11 +276,12 @@ Requires a real `CODEMAGIC_API_TOKEN`. Read-only steps first.
       (this is where the `codemagic.yaml` gotcha shows up)
 - [x] 6.3 `list_builds` → `get_build` → `get_build_log` on an already-failed build; verify the
       diagnosis is actionable and compact
-- [ ] 6.4 Enable `CODEMAGIC_MCP_ALLOW_BUILDS`, `start_build`, poll `get_build`, `list_artifacts`
-      **(deferred: the user chose read-only validation; `list_artifacts` and the closed-gate
-      refusal were verified live, triggering a build was not)**
+- [x] 6.4 Enable `CODEMAGIC_MCP_ALLOW_BUILDS`, `start_build`, poll `get_build`, `list_artifacts`
+      **(done: build #4 triggered live, polled through 13 status calls to a terminal state, and
+      diagnosed — it failed on a duplicate iOS bundle version, which is an app-side issue, not a
+      server one)**
 - [x] 6.5 Fix any schema drift found; update README/TOKEN-BUDGET with real numbers
-- [ ] 6.6 **Gate:** review, tests, commit, push. **Release only on explicit request.**
+- [x] 6.6 **Gate:** review, tests, commit, push. **Release only on explicit request.**
 
 ---
 
