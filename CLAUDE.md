@@ -25,11 +25,31 @@ go test ./redact/...              # one package
 
 - `main.go` — CLI flags, env read, subcommand dispatch, component wiring
 - `codemagic/` — Codemagic API client: host allowlist, auth header, retry, error classification,
-  and the typed calls (apps, builds, logs)
+  and the typed calls (apps, builds, logs, mutations)
 - `redact/` — the redaction pipeline; a single `Apply` entry point
 - `server/` — MCP server construction and the redaction middleware install
 - `tools/` — one file per tool group; handlers plus token-efficient output formatting
 - `register/` — `register` subcommand that writes the Claude Code MCP config
+- `test/` — end-to-end scenarios and the token budget measurement, driven through a real MCP
+  session against a fake Codemagic
+- `testdata/` — fixtures shared across packages, notably a realistic failed iOS build log
+
+### Which API serves which tool
+
+Codemagic runs two APIs and this server needs both. The split is deliberate, not incidental:
+
+| Call | API | Why |
+|---|---|---|
+| `list_apps`, `get_app` | v1 `/apps` | The v3 app schema carries no repository URL |
+| `get_app` variable groups | v3 `/api/v3/apps/:id/variable-groups` | Returns names only — no values exist in this schema |
+| `list_builds` | v1 `/builds` | Undocumented, but the only endpoint that lists builds |
+| `get_build`, `list_artifacts` | v3 `/api/v3/builds/:id` | Typed and documented where v1 is not |
+| `get_build_log` steps | v3 `/api/v3/builds/:id/actions` | Typed step list with status and timing |
+| `get_build_log` content | v1 `/builds/:id/step/:stepId` | Undocumented, and the only log endpoint that exists |
+| `start_build`, `cancel_build` | v1 `/builds` | v3 has no mutation endpoints |
+
+Endpoints that return environment variable **values** are never called. That omission is the
+guarantee — see SECURITY.md.
 
 ## The two rules that outrank everything else
 

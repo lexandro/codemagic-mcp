@@ -42,7 +42,7 @@ func Test_BuildStatusReport_Healthy(t *testing.T) {
 		"account: 60a0b1c2d3e4f56789abcdef",
 		codemagic.HostV1 + ": ok",
 		codemagic.HostV3 + ": ok",
-		fmt.Sprintf("token: present (%d chars)", len(testToken)),
+		fmt.Sprintf("CODEMAGIC_API_TOKEN is set (%d characters)", len(testToken)),
 		"redaction: always on",
 		"builds: disabled",
 	} {
@@ -105,5 +105,23 @@ func Test_BuildStatusReport_StaysCompact(t *testing.T) {
 
 	if len(report) > 400 {
 		t.Errorf("status is a frequently called probe and must stay small: %d bytes\n%s", len(report), report)
+	}
+}
+
+// Test_Status_IsNotSelfRedacted guards a real trap: redaction runs on this server's own output
+// too, so a line shaped like `token: present` would come back as `token: [REDACTED]` and leave
+// a user debugging their setup thinking something is wrong.
+func Test_Status_IsNotSelfRedacted(t *testing.T) {
+	session := newToolSession(t, healthyCodemagic, false)
+
+	text, isError := callTool(t, session, "status", map[string]any{})
+	if isError {
+		t.Fatalf("status must not fail:\n%s", text)
+	}
+	if strings.Contains(text, "[REDACTED") {
+		t.Errorf("no line of the status report may trip the redactor:\n%s", text)
+	}
+	if !strings.Contains(text, "CODEMAGIC_API_TOKEN is set") {
+		t.Errorf("expected the token line:\n%s", text)
 	}
 }

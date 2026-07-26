@@ -243,29 +243,29 @@ The riskiest part first: if redaction or the host allowlist is wrong, nothing el
 
 ### Phase 5 — Docs, CI, measured token budget, BDD scenarios
 
-- [ ] 5.1 `test/scenario_test.go` — BDD-style scenarios over `mcp.NewInMemoryTransports` against
+- [x] 5.1 `test/scenario_test.go` — BDD-style scenarios over `mcp.NewInMemoryTransports` against
       a fake Codemagic, exercising the real middleware:
       *Given a failed iOS build, When the agent calls `get_build_log`, Then it gets the failing
       step's error lines, under N tokens, with no secret material.*
       Plus: token-missing startup, gate-disabled `start_build`, rate-limited list, 401 handling.
-- [ ] 5.2 `docs/TOKEN-BUDGET.md` — **measured**, not guessed: a `go test` that renders each tool
+- [x] 5.2 `docs/TOKEN-BUDGET.md` — **measured**, not guessed: a `go test` that renders each tool
       against fixtures and prints bytes + token estimate; numbers pasted into the doc, with the
       measurement command included so a reader can reproduce them
-- [ ] 5.3 `SECURITY.md` — threat model, what the server can/cannot see, what a malicious prompt
+- [x] 5.3 `SECURITY.md` — threat model, what the server can/cannot see, what a malicious prompt
       could and could not make it do, redaction guarantees **and their honest limits**
       (heuristic defence-in-depth, not a proof), disclosure process
-- [ ] 5.4 `README.md` — what/why, install, `register`, copy-paste MCP config, tool table, the
+- [x] 5.4 `README.md` — what/why, install, `register`, copy-paste MCP config, tool table, the
       privacy statement near the top, dependency rationale, the documented/undocumented endpoint
       split, the two-host explanation, the `codemagic.yaml` workflow-id gotcha
-- [ ] 5.5 `docs/AI-INSTALL.md` — an install recipe written **for an agent**: numbered,
+- [x] 5.5 `docs/AI-INSTALL.md` — an install recipe written **for an agent**: numbered,
       deterministic steps (detect OS/arch → `go install` or download release binary → set
       `CODEMAGIC_API_TOKEN` → `codemagic-mcp register project` → verify with `status`), with the
       exact expected output of each step and what to do when it differs. Linked from the README
       as "point your AI at this file".
-- [ ] 5.6 `.github/workflows/ci.yml` (build/vet/test on ubuntu+windows+macos), `release.yml`
+- [x] 5.6 `.github/workflows/ci.yml` (build/vet/test on ubuntu+windows+macos), `release.yml`
       (GoReleaser on `v*` tag), `.goreleaser.yml`, `.gitlab-ci.yml` mirroring build/vet/test
-- [ ] 5.7 `CHANGELOG.md` 0.1.0 entry
-- [ ] 5.8 **Gate:** review, simplify, vet, test, commit, push
+- [x] 5.7 `CHANGELOG.md` 0.1.0 entry
+- [x] 5.8 **Gate:** review, simplify, vet, test, commit, push
 
 ### Phase 6 — Live validation against the real account
 

@@ -6,6 +6,9 @@ dist/
 
 # Logs (the server only writes one when --log-enabled is passed)
 *.log
+# ...but test fixtures are build logs on purpose, and the tests need them
+!testdata/*.log
+!**/testdata/*.log
 
 # Local environment — never commit a token
 .env

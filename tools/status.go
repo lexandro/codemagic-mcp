@@ -55,7 +55,10 @@ func buildStatusReport(ctx context.Context, options Options) string {
 	}
 	lines = append(lines, codemagic.HostV3+": "+hostState(v3Err))
 	lines = append(lines, codemagic.HostV1+": "+hostState(v1Err))
-	lines = append(lines, fmt.Sprintf("token: present (%d chars)", options.TokenLength))
+	// Deliberately not a `token: ...` pair: `token` is a sensitive key, so the redaction
+	// middleware would replace the value and leave a user debugging their setup staring at
+	// "token: [REDACTED]". The length is not a secret and the variable name is what they need.
+	lines = append(lines, fmt.Sprintf("CODEMAGIC_API_TOKEN is set (%d characters)", options.TokenLength))
 	lines = append(lines, "redaction: always on")
 
 	if options.AllowBuilds {

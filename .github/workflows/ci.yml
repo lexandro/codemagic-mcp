@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build
+        run: go build ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      # The tests never touch the network and need no Codemagic token: they run against a fake
+      # Codemagic and a real in-memory MCP session.
+      - name: Test
+        run: go test ./...
+
+      - name: Check formatting
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "These files are not gofmt-clean:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      # Publishes the measured numbers in the job log so a reviewer can see whether an output
+      # shape grew without opening docs/TOKEN-BUDGET.md.
+      - name: Token budget
+        if: matrix.os == 'ubuntu-latest'
+        run: go test ./test -run Test_TokenBudget -v

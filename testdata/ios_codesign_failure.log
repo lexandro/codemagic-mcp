@@ -1,0 +1,625 @@
+== Build ipa ==
+$ flutter build ipa --release --build-name=1.4.2 --build-number=42 --export-options-plist=/Users/builder/export_options.plist
+[32mRunning "flutter pub get" in myapp...[0m
+Resolving dependencies...
+  cupertino_icons 1.0.8 (1.0.8 available)
+  http 1.2.2 (1.2.2 available)
+  provider 6.1.2 (6.1.2 available)
+  shared_preferences 2.3.2 (2.3.2 available)
+  path_provider 2.1.4 (2.1.4 available)
+  firebase_core 3.6.0 (3.6.0 available)
+  firebase_auth 5.3.1 (5.3.1 available)
+  cloud_firestore 5.4.3 (5.4.3 available)
+  intl 0.19.0 (0.19.0 available)
+  collection 1.18.0 (1.18.0 available)
+  meta 1.15.0 (1.15.0 available)
+  vector_math 2.1.4 (2.1.4 available)
+Got dependencies!
+
+Running pod install...
+Installing cupertino_icons (1.0.8)
+Installing http (1.2.2)
+Installing provider (6.1.2)
+Installing shared_preferences (2.3.2)
+Installing path_provider (2.1.4)
+Installing firebase_core (3.6.0)
+Installing firebase_auth (5.3.1)
+Installing cloud_firestore (5.4.3)
+Installing intl (0.19.0)
+Installing collection (1.18.0)
+Installing meta (1.15.0)
+Installing vector_math (2.1.4)
+Generating Pods project
+Integrating client project
+Pod installation complete! There are 12 dependencies from the Podfile and 24 total pods installed.
+
+Downloading Xcode toolchain...  0% 25% 50% 75%100% done
+
+=== BUILD TARGET Runner OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Runner/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Runner/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/Runner.app/Info.plist
+
+=== BUILD TARGET Pods-Runner OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/Pods-Runner/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/Pods-Runner/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/Pods-Runner.app/Info.plist
+
+=== BUILD TARGET FirebaseCore OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseCore/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseCore/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/FirebaseCore.app/Info.plist
+
+=== BUILD TARGET FirebaseAuth OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/FirebaseAuth/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/FirebaseAuth/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/FirebaseAuth.app/Info.plist
+
+=== BUILD TARGET cloud_firestore OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/cloud_firestore/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/cloud_firestore/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/cloud_firestore.app/Info.plist
+
+=== BUILD TARGET path_provider_foundation OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/path_provider_foundation/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/path_provider_foundation/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/path_provider_foundation.app/Info.plist
+
+=== BUILD TARGET shared_preferences_foundation OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/shared_preferences_foundation/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/shared_preferences_foundation/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/shared_preferences_foundation.app/Info.plist
+
+=== BUILD TARGET GoogleUtilities OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GoogleUtilities/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GoogleUtilities/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/GoogleUtilities.app/Info.plist
+
+=== BUILD TARGET GTMSessionFetcher OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/GTMSessionFetcher/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/GTMSessionFetcher/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/GTMSessionFetcher.app/Info.plist
+
+=== BUILD TARGET nanopb OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/nanopb/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/nanopb/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/nanopb.app/Info.plist
+
+=== BUILD TARGET leveldb-library OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/leveldb-library/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/leveldb-library/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/leveldb-library.app/Info.plist
+
+=== BUILD TARGET abseil OF PROJECT Pods WITH CONFIGURATION Release ===
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/AppDelegate.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/AppDelegate.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/GeneratedPluginRegistrant.m
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/GeneratedPluginRegistrant.m -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/main.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/main.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/HomeView.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/HomeView.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/AuthService.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/AuthService.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/NetworkClient.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/NetworkClient.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/CacheStore.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/CacheStore.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/Analytics.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/Analytics.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/PushHandler.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/PushHandler.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+CompileSwift normal arm64 /Users/builder/clone/ios/abseil/DeepLinkRouter.swift
+    cd /Users/builder/clone/ios
+    export DEVELOPER_DIR\=/Applications/Xcode-16.2.app/Contents/Developer
+    /Applications/Xcode-16.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/builder/clone/ios/abseil/DeepLinkRouter.swift -target arm64-apple-ios13.0 -O -whole-module-optimization
+ProcessInfoPlistFile /Users/builder/clone/build/ios/Release-iphoneos/abseil.app/Info.plist
+
+/Users/builder/clone/ios/Runner/HomeView.swift:100:9: warning: variable 'unusedValue0' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:101:9: warning: variable 'unusedValue1' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:102:9: warning: variable 'unusedValue2' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:103:9: warning: variable 'unusedValue3' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:104:9: warning: variable 'unusedValue4' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:105:9: warning: variable 'unusedValue5' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:106:9: warning: variable 'unusedValue6' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:107:9: warning: variable 'unusedValue7' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:108:9: warning: variable 'unusedValue8' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:109:9: warning: variable 'unusedValue9' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:110:9: warning: variable 'unusedValue10' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:111:9: warning: variable 'unusedValue11' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:112:9: warning: variable 'unusedValue12' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:113:9: warning: variable 'unusedValue13' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:114:9: warning: variable 'unusedValue14' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:115:9: warning: variable 'unusedValue15' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:116:9: warning: variable 'unusedValue16' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:117:9: warning: variable 'unusedValue17' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:118:9: warning: variable 'unusedValue18' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:119:9: warning: variable 'unusedValue19' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:120:9: warning: variable 'unusedValue20' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:121:9: warning: variable 'unusedValue21' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:122:9: warning: variable 'unusedValue22' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:123:9: warning: variable 'unusedValue23' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:124:9: warning: variable 'unusedValue24' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:125:9: warning: variable 'unusedValue25' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:126:9: warning: variable 'unusedValue26' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:127:9: warning: variable 'unusedValue27' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:128:9: warning: variable 'unusedValue28' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:129:9: warning: variable 'unusedValue29' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:130:9: warning: variable 'unusedValue30' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:131:9: warning: variable 'unusedValue31' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:132:9: warning: variable 'unusedValue32' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:133:9: warning: variable 'unusedValue33' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:134:9: warning: variable 'unusedValue34' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:135:9: warning: variable 'unusedValue35' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:136:9: warning: variable 'unusedValue36' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:137:9: warning: variable 'unusedValue37' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:138:9: warning: variable 'unusedValue38' was never used; consider replacing with '_'
+/Users/builder/clone/ios/Runner/HomeView.swift:139:9: warning: variable 'unusedValue39' was never used; consider replacing with '_'
+
+== Code signing ==
+$ xcode-project use-profiles
+Configure code signing settings
+ - Certificate: iPhone Distribution: Example Ltd (9F8G7H6J5K)
+$ echo "$APP_STORE_CONNECT_PRIVATE_KEY" > /tmp/key.p8
+-----BEGIN PRIVATE KEY-----
+MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgFAKEKEYNOTREALaaa
+bbbccdddeeefffggghhhiiijjjkkklllmmmnnnooopppqqqrrrssstttuuuvvvwww
+-----END PRIVATE KEY-----
+$ export APP_STORE_CONNECT_API_KEY=EXAMPLENOTREALAPIKEY0123456789
+$ curl -H "Authorization: Bearer eyJhbGciOiJFUzI1NiIsImtpZCI6IjJYOVI0SFhGMzQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiI1NzI0NjU0Mi05NmZlLTFhNjMtZTA1My0wODI0ZDAxMTA3MmEifQ.SIGNATUREPLACEHOLDERNOTREALaaabbbcccdddeee" https://api.appstoreconnect.apple.com/v1/profiles
+Found 0 matching profiles
+
+Building com.example.myapp for device (ios-release)...
+Automatically signing iOS for device deployment using specified development team in Xcode project: 9F8G7H6J5K
+Running Xcode build...
+Xcode build done.                                           142.3s
+Failed to build iOS app
+Error (Xcode): No profiles for 'com.example.myapp' were found: Xcode couldn't find any iOS App Store provisioning profiles matching 'com.example.myapp'. Automatic signing is disabled and unable to generate a profile. To enable automatic signing, pass -allowProvisioningUpdates to xcodebuild.
+
+Encountered error while building for device.
+xcodebuild: error: Unable to find a destination matching the provided destination specifier:
+        { generic:1, platform:iOS }
+** BUILD FAILED **
+
+The following build commands failed:
+	Build description signature: 1a2b3c4d5e6f
+	CompileSwift normal arm64 /Users/builder/clone/ios/Runner/AppDelegate.swift
+(1 failure)
+Command PhaseScriptExecution failed with a nonzero exit code
+Process completed with exit code 1

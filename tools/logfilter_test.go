@@ -14,7 +14,7 @@ import (
 
 func readLogFixture(t *testing.T) string {
 	t.Helper()
-	data, err := os.ReadFile(filepath.Join("testdata", "ios_codesign_failure.log"))
+	data, err := os.ReadFile(filepath.Join("..", "testdata", "ios_codesign_failure.log"))
 	if err != nil {
 		t.Fatalf("reading fixture: %v", err)
 	}
